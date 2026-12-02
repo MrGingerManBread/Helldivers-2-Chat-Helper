@@ -1,4 +1,4 @@
-﻿#Requires AutoHotkey v2+ 64-bit
+#Requires AutoHotkey v2+ 64-bit
 #SingleInstance Force ; forces a single instance of this script
 DllCall("timeBeginPeriod", "UInt", 1) ; for more accurate timer resolution
 downTick := Map() ; setup for time calc between key releases
@@ -87,8 +87,8 @@ altCodeMap := Map(
 
 bunker() {
 	key := RegExReplace(A_ThisHotkey, "(?:[$*~<>^+#!]+|\S+ +& +)?(\S+).*", "$1") ; remove any hotkey modifiers
-	KeyWait(key)
-	if KeyWait(key, "D T0.2") ; if double pressed w/n 200ms
+	KeyWait(key) ; wait for whatever hotkey activated this function to be released
+	if KeyWait(key, "D T0.2") ; if that hotkey was double pressed w/n 200ms
 		hd2chat("<c=ff00ffff>»</c> BUNKER @ <i=1>ME o7</i> <c=ff00ffff>«")
 	else
 		hd2chat("<c=ff00ffff>»</c> BUNKER @ <i=1>PIN ▼</i> <c=ff00ffff>«")
@@ -96,8 +96,8 @@ bunker() {
 
 gg() {
 	key := RegExReplace(A_ThisHotkey, "(?:[$*~<>^+#!]+|\S+ +& +)?(\S+).*", "$1") ; remove any hotkey modifiers
-	KeyWait(key)
-	if KeyWait(key, "D T0.2") ; if double pressed w/n 200ms
+	KeyWait(key) ; wait for whatever hotkey activated this function to be released
+	if KeyWait(key, "D T0.2") ; if that hotkey was double pressed w/n 200ms
 		hd2chat("<c=ff00ffff>Good work, team! <c=ffff0000>♥")
 	else
 		hd2chat("<c=ff00ffff>REPORTING FOR DUTY, SIR! <i=1>o7")
