@@ -1,12 +1,12 @@
 # Helldivers-2-Chat-Helper
-Autohotkey v2 script that leverages keybd_event dllcalls to input text and html like formatting into Helldiver 2's chat box
+Autohotkey v2 script that leverages keybd_event dllcalls to input text and html like formatting into Helldiver 2's chat box.\
 
-The vkMap variable is a complete key:value array for all possible keypresses to send as keybd_event.
-It is used in the keybd() function to call key names instead of having to remember the virtual key codes and scan codes.
+The vkMap variable is a complete key:value array for all possible keypresses to send as keybd_event.\
+It is used in the keybd() function to call key names instead of having to remember the virtual key codes and scan codes.\
 
-The stringMap variable is a complete key:value array for all possible normal characters you would send to the chat window.
-The altCodeMap variable is a key:value array for some of the possible alt-code characters you would send to the chat window.
-These are used in the keybd_string() function to automatically press/hold SHIFT or ALT keys as necessary to type into the chat window.
+The stringMap variable is a complete key:value array for all possible normal characters you would send to the chat window.\
+The altCodeMap variable is a key:value array for some of the possible alt-code characters you would send to the chat window.\
+These are used in the keybd_string() function to automatically press/hold SHIFT or ALT keys as necessary to type into the chat window.\
 
 
 ## HD2 CHAT FORMATTING
