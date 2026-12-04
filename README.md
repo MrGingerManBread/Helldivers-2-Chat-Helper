@@ -25,12 +25,17 @@ These are used in the `keybd_string()` function to automatically press/hold SHIF
 		WHITE	= ffffffff
 	<f=xx> </f> ; FORMATTING
 		01 = BOLD
-		03 / 05 / 06 = GLYPH
+		03 / 05 / 06 = GLYPH (I can't tell a difference between the 3)
 			<f=05>x ; CHOOSE GLYPH
-				0-9 to pick a glyph
-					1 = COMMON SAMPLE ICON
-					3 = SUPER SAMPLE ICON
-					7 = RARE SAMPLE ICON
+				1 = COMMON SAMPLE
+				2 = Fountain pen nib like symbol 
+				3 = SUPER SAMPLE
+				4 = Cardinal directions, cross, or flower like symbol
+				5 = Bunker or microchip like symbol
+				6 = Hourglass like symbol
+				7 = RARE SAMPLE ICON
+				8 = Up down arrow symbol
+				--> These symbols seems to make the chat window glitch out sometimes.
 		14 / 15 / 27 / 28 = REGULAR FONT
 		18 / 19 / 21 / 22 = THIN FONT
 		32 = ILLUMINATE LANGUAGE MODE
