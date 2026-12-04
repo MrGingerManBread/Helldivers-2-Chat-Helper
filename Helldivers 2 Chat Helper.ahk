@@ -5,8 +5,8 @@ downTick := Map() ; setup for time calc between key releases
 OnExit(Cleanup) ; fix dll timer and release mod keys before exit
 
 #HotIf WinExist("ahk_exe helldivers2.exe")
-F21::gg()
-F22::bunker()
+F21::bunker()
+F22::gg()
 
 /* HD2 CHAT FORMATTING
 	<c=xxxxxxxx> </c> ; COLOR (LLRRGGBB hex)
@@ -88,18 +88,22 @@ altCodeMap := Map(
 bunker() {
 	key := RegExReplace(A_ThisHotkey, "(?:[$*~<>^+#!]+|\S+ +& +)?(\S+).*", "$1") ; remove any hotkey modifiers
 	KeyWait(key) ; wait for whatever hotkey activated this function to be released
-	if KeyWait(key, "D T0.2") ; if that hotkey was double pressed w/n 200ms
-		hd2chat("<c=ff00ffff>»</c> BUNKER @ <i=1>ME o7</i> <c=ff00ffff>«")
-	else
+	if KeyWait(key, "D T0.2") ; double press 200ms
 		hd2chat("<c=ff00ffff>»</c> BUNKER @ <i=1>PIN ▼</i> <c=ff00ffff>«")
+	else ; single press
+		hd2chat("<c=ff00ffff>»</c> Bunker on me! <i=1>o7 <c=ff00ffff>«")
 }
 
 gg() {
 	key := RegExReplace(A_ThisHotkey, "(?:[$*~<>^+#!]+|\S+ +& +)?(\S+).*", "$1") ; remove any hotkey modifiers
 	KeyWait(key) ; wait for whatever hotkey activated this function to be released
-	if KeyWait(key, "D T0.2") ; if that hotkey was double pressed w/n 200ms
-		hd2chat("<c=ff00ffff>Good work, team! <c=ffff0000>♥")
-	else
+	if KeyWait(key, "D T0.2") { ; 200ms
+		KeyWait(key)
+		if KeyWait(key, "D T0.2") ; triple press
+			hd2chat("<c=ff00ffff>Cheers all. <i=1>o7")
+		else ; double press
+			hd2chat("<c=ff00ffff>Good work, team! <c=ffff0000>♥")
+	} else ; single press
 		hd2chat("<c=ff00ffff>REPORTING FOR DUTY, SIR! <i=1>o7")
 }
 
@@ -171,6 +175,6 @@ keybd_string(text, hold4 := 30) {
 }
 
 Cleanup(*) {
-	Send("{Blind}{Shift up}{Alt up}")
-	DllCall("timeEndPeriod", "UInt", 1)
+	Send("{Blind}{Shift up}{Alt up}") ; make sure shift and alt not stuck being held when script ends
+	DllCall("timeEndPeriod", "UInt", 1) ; release the thingy
 }
