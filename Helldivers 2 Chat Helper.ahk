@@ -1,5 +1,8 @@
 #Requires AutoHotkey v2+ 64-bit
 #SingleInstance Force ; forces a single instance of this script
+Try TraySetIcon("hd2 alert icon.ico")
+Catch
+	TraySetIcon("explorer.exe", -261)
 DllCall("timeBeginPeriod", "UInt", 1) ; for more accurate timer resolution
 downTick := Map() ; setup for time calc between key releases
 OnExit(Cleanup) ; fix dll timer and release mod keys before exit
@@ -11,25 +14,31 @@ F22::gg()
 /* HD2 CHAT FORMATTING
 	<c=xxxxxxxx> </c> ; COLOR (LLRRGGBB hex)
 		(LL = transparency || FF = full opacity)
-		RED	= ffff0000
-		ORANGE	= ffff5f1f
-		YELLOW	= ffffe900
-		GREEN	= ff0fff50
-		BLUE	= ff0096ff
-		PURPLE	= ff7f00ff
-		BROWN	= ff834333
-		CYAN	= ff00ffff
-		D CYAN	= ff008b8b
-		BLACK	= ff000000
-		WHITE	= ffffffff
+		RED	  = ffff0000
+		ORANGE	  = ffff5f1f
+		YELLOW	  = ffffe900
+		GREEN	  = ff0fff50
+		BLUE	  = ff0096ff
+		PURPLE	  = ff7f00ff
+		BROWN	  = ff834333
+		CYAN	  = ff00ffff
+		D CYAN	  = ff008b8b
+		HD YELLOW = ffffe710
+		BLACK	  = ff000000
+		WHITE	  = ffffffff
 	<f=xx> </f> ; FORMATTING
 		01 = BOLD
-		03 / 05 / 06 = GLYPH
+		03 / 05 / 06 = GLYPH (I can't tell a difference between the 3)
 			<f=05>x ; CHOOSE GLYPH
-				0-9 to pick a glyph
-					1 = COMMON SAMPLE ICON
-					3 = SUPER SAMPLE ICON
-					7 = RARE SAMPLE ICON
+				1 = COMMON SAMPLE
+				2 = Fountain pen nib like symbol 
+				3 = SUPER SAMPLE
+				4 = Cardinal directions, cross, or flower like symbol
+				5 = Bunker or microchip like symbol
+				6 = Hourglass like symbol
+				7 = RARE SAMPLE ICON
+				8 = Up down arrow symbol
+				--> These symbols seems to make the chat window glitch out sometimes.
 		14 / 15 / 27 / 28 = REGULAR FONT
 		18 / 19 / 21 / 22 = THIN FONT
 		32 = ILLUMINATE LANGUAGE MODE
